@@ -1,237 +1,95 @@
-# Scientific Software Starter Template
+# Physical Modeling Unit
 
-Starter repository for research teams and students who are new to software engineering.
+This repository supports the physical-modeling portion of CMSE 802. The focus is on how physical systems are represented in software, how computational rules generate behavior, and how those simulations are interpreted as scientific experiments.
 
-This template helps you create a research-code repository that is:
+This unit is designed to help students move beyond equations alone and think about how a physical process becomes a computational model. Rather than asking only what a formula predicts, we ask how a system behaves when we encode rules, parameters, and assumptions in software.
 
-- Safe: simple checks catch common mistakes early.
-- Portable: uses a shared Conda environment where practical.
-- Reproducible: records dependencies and repeatable commands.
-- Robust: tests first, then optional quality tools as you grow.
-- Literate: optional API docs and notebooks for explainable workflows.
-- Low overhead: use only the tools that fit your current needs.
+## Unit Goals
 
-## Create Your Project Repository on GitHub
+Students in this section will:
 
-Start a new project from this template; do not fork it or work directly in the template repository. A repository created from a template is your own independent project, with its own commits and history.
+- represent physical systems as computational experiments,
+- run and modify simple simulations,
+- observe how model assumptions shape behavior,
+- compare simulations with analytical reasoning,
+- discuss the limits of approximation and validation.
 
-1. On the GitHub page for this template, select **Use this template**, then **Create a new repository**.
-2. Choose the account or organization that should own the project.
-3. Give the repository a clear name, such as `soil-analysis`, add a short description, and choose the visibility appropriate for your project and data-sharing requirements.
-4. Select **Create repository from template**.
-5. Clone your new repository to your computer using GitHub Desktop or the repository's **Code** button. From a terminal, the pattern is:
+The emphasis is on interpretation and experimentation, not on advanced numerical analysis for its own sake.
 
-   ```bash
-   git clone https://github.com/YOUR-ACCOUNT/YOUR-REPOSITORY.git
-   cd YOUR-REPOSITORY
-   ```
+## Four-Class Arc
 
-If you do not see **Use this template**, ask the instructor or repository owner to enable the repository's template setting. GitHub's [guide to creating a repository from a template](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template) includes screenshots and current interface details.
+This repository is organized around a four-meeting progression:
 
-## Start Here
+1. Simulations as computational experiments
+2. Agent-based models and emergence
+3. Numerical approximation and grid-based dynamics
+4. Interpretation, validation, and model criticism
 
-Follow these steps in order. You do not need to read every file in this repository.
+A recurring workflow is:
 
-1. Choose a project/package name and follow the [rename `mypackage` guide](guides/template-customization.md#rename-mypackage-your-first-customization). For example, `soil_analysis` is a clearer name than the starter name `mypackage`.
-2. Create the environment if you want to use the provided Conda and Make workflow:
+> Real system → assumptions → computational rules → simulation → observation → interpretation → validation
 
-   ```bash
-   make init
-   ```
+## Why This Unit Matters
 
-   The `make` commands are optional convenience commands; you can run the underlying tools directly instead. On Windows, `make` is not included by default. Installing `m2-base` in Conda often supplies it:
+Many scientific problems are too complex for direct analytic solutions. In those cases, researchers use computational models to explore system behavior, test assumptions, and compare competing explanations. This unit introduces that mindset in a practical, hands-on way.
 
-   ```bash
-   conda install m2-base
-   ```
+This repository is intentionally designed to support the next stage of the course workflow: after students have explored local notebooks and basic scripts, they will turn a working model into a reusable project with tests, environment documentation, and an HPC execution workflow.
 
-3. Try the starter test when you are ready:
+The goals are not only to run code, but to ask:
 
-   ```bash
-   make test
-   ```
+- What system is being represented?
+- What assumptions are built into the model?
+- What behavior is real, and what is an artifact of the modeling choices?
+- How do we decide whether a simulation is useful, trustworthy, or incomplete?
 
-4. Open [00_START_HERE.ipynb](00_START_HERE.ipynb) if you prefer a guided notebook walkthrough.
+## Course Workflow
 
-## Where to Go Next
+The repository is intentionally lightweight and class-oriented. Students should expect to:
 
-Use this README as your home base. Open another document only when it matches your current task.
+- install and run simple simulation software,
+- modify parameters and rules,
+- observe changes in system behavior,
+- turn the notebook prototype into a reusable script,
+- add tests for obvious model and data contracts,
+- lint and document the project before running it on the HPCC,
+- reflect on what assumptions are driving the results,
+- discuss how the model connects to the underlying physical system.
 
-## Paper and Proposal Scaffold
+A typical progression for this unit is:
 
-When you are ready to prepare a project proposal or a final manuscript for a JOSS-style submission, start with the scaffold in [paper/proposal.md](paper/proposal.md), [paper/paper.md](paper/paper.md), and [paper/paper.bib](paper/paper.bib). These files provide a simple starting point for the proposal and manuscript workflow and can be expanded as the project matures.
+1. Prototype in a notebook.
+2. Refactor the core model into a reusable script.
+3. Add unit tests for basic correctness and stability checks.
+4. Write a minimal project README and environment description.
+5. Run the script on a development node.
+6. Submit a simple batch job to the cluster.
+7. Compare the local and remote execution workflows.
 
-| If you want to… | Go to… |
-|---|---|
-| Rename the starter package, understand a file, or decide whether to remove one | [Template Customization Guide](guides/template-customization.md) |
-| Start a project proposal or JOSS-style manuscript | [Paper and Proposal Scaffold](#paper-and-proposal-scaffold) |
-| Write your first function and test | [What to Edit First](#what-to-edit-first) below |
-| Learn about or enable a tool | [Tool Overview](#tool-overview) below |
-| Use AI responsibly with code or research materials | [Research Software AI Policy](guides/ai-policy.md) |
-| Share work through GitHub or pull requests | [Sharing Changes](#sharing-changes-optional) below |
-| Publish API documentation | [API Docs Quick Start](#api-docs-quick-start-pdoc) below |
+## Getting Started
 
-The AI configuration files (`AGENTS.md`, `.cursorrules`, `CLAUDE.md`, `GEMINI.md`, and GitHub's Copilot instructions) work in the background for the tools that use them. Students do not need to read or edit them to start a project. If you use AI, read the policy linked above before sharing research materials with an external tool.
+Start here with this README. It is the landing page for the unit and points directly to the first notebook sequence.
 
-## What to Edit First
+The intended flow is:
 
-1. Follow the [rename `mypackage` guide](guides/template-customization.md#rename-mypackage-your-first-customization) to choose and configure your project package name.
-2. Replace [mypackage/example.py](mypackage/example.py) with your own module(s).
-3. Update tests in [mypackage/tests/test_pytest.py](mypackage/tests/test_pytest.py).
-4. Update this README with project goals, install instructions, and examples.
+1. [01_SIR_Intro.ipynb](01_SIR_Intro.ipynb) — simple state-based dynamics with the SIR model
+2. [02_Wave_Intro.ipynb](02_Wave_Intro.ipynb) — spatial-temporal dynamics and a finite-difference wave model
+3. [03_HPC_and_Model_Selection.ipynb](03_HPC_and_Model_Selection.ipynb) — tool selection, scaling, and HPCC framing
 
-The test file already includes starter templates with short comments for:
+This repository is meant to support teaching and learning in class, not to serve as a generic software template.
 
-- import/smoke tests
-- fixtures
-- parameterized tests
-- exception tests
-- regression tests
+## Minimal Repository Structure
 
-To get started writing your own tests, try this quick checklist:
+This repository keeps a simple structure for classroom use:
 
-1. Pick one function and write 3-5 known input/output examples.
-2. Add one edge case (like zero, empty input, or boundary value).
-3. Add one invalid input test with `pytest.raises(...)`.
-4. Run `make test` and iterate.
+- [README.md](README.md) — overview and orientation; this is the entry point for the unit
+- [01_SIR_Intro.ipynb](01_SIR_Intro.ipynb) — first modeling exercise using a simple SIR dynamics example
+- [02_Wave_Intro.ipynb](02_Wave_Intro.ipynb) — introductory spatial-temporal wave model
+- [03_HPC_and_Model_Selection.ipynb](03_HPC_and_Model_Selection.ipynb) — project tool selection and HPCC framing
+- [wave2d.py](wave2d.py) — reusable 2D wave model starter code
+- [run_wave2d.py](run_wave2d.py) — example script entry point for local and cluster runs
+- [tests/test_wave2d.py](tests/test_wave2d.py) — starter checks for numerical and structural correctness
+- [environment.yml](environment.yml) — shared environment for the unit
+- [AI_GUIDELINES.md](AI_GUIDELINES.md), [AGENTS.md](AGENTS.md), [CLAUDE.md](CLAUDE.md), and [GEMINI.md](GEMINI.md) — repo and AI guidance kept in place
+- [LICENSE](LICENSE) — project license
 
-More unit testing tutorials:
-
-- Pytest getting started: https://docs.pytest.org/en/stable/getting-started.html
-- Pytest examples: https://docs.pytest.org/en/stable/example/index.html
-- Pytest good practices: https://docs.pytest.org/en/stable/explanation/goodpractices.html
-- Python testing tutorial (Real Python): https://realpython.com/python-testing/
-
-## Tool Overview
-
-Use the tools you need, when you need them.
-
-### Quick Definitions for Beginners
-
-- Environment: A self-contained software workspace with a specific Python version and package list. It helps everyone run the same code with fewer "it works on my machine" problems.
-- Unit test: A small automatic check for one behavior in your code.
-- Linting: Automatic feedback about code quality and common mistakes.
-- Type checking: Automatic checks that function inputs/outputs match expected types.
-- CI (continuous integration): Cloud automation that runs checks after push/pull request.
-- make test: Runs the automated tests for this project.
-
-| Tool | What it helps with | How to run here | Files used in this repo | Learn more |
-|---|---|---|---|---|
-| Conda | Creates the software environment so everyone uses the same Python and packages. | `make init` | [environment.yml](environment.yml) | https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html |
-| Pytest | Runs unit tests to check whether your code behavior is correct. | `make test` | [mypackage/tests/test_pytest.py](mypackage/tests/test_pytest.py), [pyproject.toml](pyproject.toml) | https://docs.pytest.org/en/stable/getting-started.html |
-| Black | Rewrites code formatting automatically so style is consistent. | `make format` | [pyproject.toml](pyproject.toml) | https://black.readthedocs.io/en/stable/getting_started.html |
-| Ruff | Finds common bugs/style issues quickly (linting). | `make lint` | [pyproject.toml](pyproject.toml) | https://docs.astral.sh/ruff/tutorial/ |
-| MyPy | Checks type hints for mismatches before runtime errors occur. | `make type` | [pyproject.toml](pyproject.toml) | https://mypy.readthedocs.io/en/stable/getting_started.html |
-| Pydocstyle | Checks whether docstrings follow a consistent style. | `make doclint` | [makefile](makefile) | https://www.pydocstyle.org/en/stable/ |
-| pip-audit | Checks dependencies for known security vulnerabilities. | `make audit` | [makefile](makefile), [environment.yml](environment.yml) | https://pypi.org/project/pip-audit/ |
-| detect-secrets | Scans code for accidentally committed secrets. | `make secrets` | [.pre-commit-config.yaml](.pre-commit-config.yaml), [.secrets.baseline](.secrets.baseline) | https://github.com/Yelp/detect-secrets |
-| nbstripout | Removes notebook output and noisy metadata before commit. | `make nb-clean` | [.pre-commit-config.yaml](.pre-commit-config.yaml) | https://github.com/kynan/nbstripout |
-| Pdoc | Builds simple API documentation pages from docstrings. | `make docs` | [makefile](makefile) | https://pdoc.dev/docs/pdoc.html |
-| Pre-commit | Runs chosen checks before commit so issues are caught early. | `conda run --prefix ./envs pre-commit run --all-files` | [.pre-commit-config.yaml](.pre-commit-config.yaml) | https://pre-commit.com/ |
-| GitHub Actions | Runs checks in the cloud after push/pull request (CI), including Python 3.11 and 3.12 matrix testing. | Automatic on GitHub | [.github/workflows/ci.yml](.github/workflows/ci.yml) | https://docs.github.com/actions/quickstart |
-| Dependabot | Opens scheduled dependency update PRs for GitHub Actions and Python metadata. | Automatic on GitHub | [.github/dependabot.yml](.github/dependabot.yml) | https://docs.github.com/code-security/dependabot |
-| JupyterLab | Lets you run notebook cells interactively for exploration and demos. | `conda run --prefix ./envs jupyter lab` | [00_START_HERE.ipynb](00_START_HERE.ipynb) | https://jupyterlab.readthedocs.io/en/stable/getting_started/overview.html |
-
-## API Docs Quick Start (pdoc)
-
-If you add clear docstrings, pdoc can turn them into browsable HTML docs quickly.
-
-Try:
-
-```bash
-make init
-make docs
-```
-
-Docstring features already demonstrated in [mypackage/example.py](mypackage/example.py):
-
-- `Args`, `Returns`, and `Raises` sections
-- `Examples` that readers can copy/paste
-- `Notes` and `See Also` sections
-
-Publishing tutorial:
-
-- [GitHub Pages tutorial](guides/github-pages.md)
-- Automated workflow: [.github/workflows/pages.yml](.github/workflows/pages.yml)
-- pdoc docs: https://pdoc.dev/docs/pdoc.html
-- GitHub Pages docs: https://docs.github.com/pages/getting-started-with-github-pages/creating-a-github-pages-site
-
-To enable automatic publication, set GitHub Pages source to GitHub Actions in repository settings.
-
-## Typical Workflow
-
-```bash
-make test         # optional
-
-# other tools you can run when useful:
-make format
-make lint
-make type
-make audit
-make secrets
-make check-full
-```
-
-## Sharing Changes (Optional)
-
-If students are using branches and pull requests, keep this simple:
-
-1. Create/update environment:
-
-	```bash
-	make init
-	```
-
-2. Run checks before sharing (if your team uses them):
-
-	```bash
-	make test
-	```
-
-3. If advanced tools are enabled in your course, run:
-
-	```bash
-	make check-full
-	```
-
-## Is CI Helpful?
-
-Yes, when kept minimal. This template runs tests in CI (`make test`) so students get value without heavy setup burden.
-
-Progressive unlock option:
-
-- The CI workflow in [.github/workflows/ci.yml](.github/workflows/ci.yml) includes commented lines for `make lint`, `make type`, and `make doclint`.
-- Keep them commented for beginner classes.
-- Uncomment one line at a time as students are ready.
-
-## Beginner Guidance
-
-- Start with `make init`, then try whichever `make` commands are helpful.
-- Add optional tools only after your team sees recurring problems they can solve.
-- Prefer consistency over complexity. A small workflow used every week is better than a large workflow used rarely.
-
-## Notes for Reproducibility
-
-- Keep `environment.yml` updated as tooling needs evolve.
-- Add random seeds for stochastic experiments.
-- Record key parameters and software versions in outputs.
-- Avoid hidden local state and relative paths outside repo root.
-- Prefer relative paths in code and notebooks (avoid machine-specific absolute paths).
-- Avoid hard-coded algorithm settings when possible; use function arguments and sensible defaults.
-
-## Repository Habits (Consistency Add-On)
-
-These are selected practices aligned with the course-level repository rules:
-
-- Keep repositories text-first when possible: code, Markdown, and config files are preferred over frequently changing binary files.
-- Use `.gitignore` intentionally and review what is staged before each commit.
-- Avoid storing raw/input/intermediate/output datasets directly in the code repository; document how to fetch or mount data instead.
-- Keep interfaces layered: library/API first, command-line tools second, and GUI work last.
-- Favor modular design and avoid copy/paste duplication across code and docs.
-- Keep README as the onboarding entry point: install, run, and validate in as few steps as possible.
-- For notebooks, include a top Markdown title/description cell and clear outputs before commit when practical.
-- If AI/LLM tools contribute meaningfully, note usage briefly in commit messages (for example: `LLM: drafted initial test cases, then simplified manually`).
-
-Full reference:
-
-- [Rules for Repos](https://colbrydi.github.io/Research_guidelines/Rules_for_Repos.html)
+The template-heavy scaffolding has been removed so this repo stays focused on the physical-modeling instructional flow.
