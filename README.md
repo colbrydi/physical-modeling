@@ -72,8 +72,8 @@ Start here with this README. It is the landing page for the unit and points dire
 The intended flow is:
 
 1. [01_SIR_Intro.ipynb](01_SIR_Intro.ipynb) — simple state-based dynamics with the SIR model
-2. [02_Wave_Intro.ipynb](02_Wave_Intro.ipynb) — spatial-temporal dynamics and a finite-difference wave model
-3. [03_HPC_and_Model_Selection.ipynb](03_HPC_and_Model_Selection.ipynb) — tool selection, scaling, and HPCC framing
+2. [02-Wave_Equaiton.ipynb](02-Wave_Equaiton.ipynb) — spatial-temporal dynamics and a finite-difference wave model
+3. [03-Finite_Element_Analysis.ipynb](03-Finite_Element_Analysis.ipynb) — finite-element tools, model choice, and software workflow
 
 This repository is meant to support teaching and learning in class, not to serve as a generic software template.
 
@@ -83,8 +83,8 @@ This repository keeps a simple structure for classroom use:
 
 - [README.md](README.md) — overview and orientation; this is the entry point for the unit
 - [01_SIR_Intro.ipynb](01_SIR_Intro.ipynb) — first modeling exercise using a simple SIR dynamics example
-- [02_Wave_Intro.ipynb](02_Wave_Intro.ipynb) — introductory spatial-temporal wave model
-- [03_HPC_and_Model_Selection.ipynb](03_HPC_and_Model_Selection.ipynb) — project tool selection and HPCC framing
+- [02-Wave_Equaiton.ipynb](02-Wave_Equaiton.ipynb) — introductory spatial-temporal wave model
+- [03-Finite_Element_Analysis.ipynb](03-Finite_Element_Analysis.ipynb) — finite-element tools, model choice, and software workflow
 - [wave2d.py](wave2d.py) — reusable 2D wave model starter code
 - [run_wave2d.py](run_wave2d.py) — example script entry point for local and cluster runs
 - [tests/test_wave2d.py](tests/test_wave2d.py) — starter checks for numerical and structural correctness
